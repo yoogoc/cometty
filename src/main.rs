@@ -31,11 +31,15 @@ async fn main() -> AppResult<()> {
     tracing::debug!("Config loaded: theme={}", config.theme.name);
 
     // Create app model
-    let _app_model = cometty::app::AppModel::new(config);
+    let app_model = cometty::app::AppModel::new(config);
     tracing::info!("App model created");
 
-    // TODO: Initialize GPUI application (阶段2)
-    tracing::info!("Ready for GPUI initialization in next stage");
+    // Create and run GUI application (Phase 2)
+    let gui_app = cometty::app::GuiApplication::new(app_model)?;
+    tracing::info!("GUI application created, starting main loop");
 
+    gui_app.run().await?;
+
+    tracing::info!("Cometty exited successfully");
     Ok(())
 }
