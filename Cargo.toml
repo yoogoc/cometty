@@ -1,6 +1,90 @@
 [package]
 name = "cometty"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
+authors = ["Cometty Contributors"]
+description = "GPU-accelerated terminal emulator with AI integration and Pane-based multiplexing"
+repository = "https://github.com/yourusername/cometty"
+license = "MIT"
 
 [dependencies]
+# GPU加速图形库 - 核心
+# TODO: 在第2阶段集成GPUI
+# gpui = { git = "https://github.com/zed-industries/zed.git", branch = "main" }
+# 暂时在第1阶段跳过GPUI集成,在第2阶段正式引入
+
+# PTY和进程管理 ⭐关键
+portable-pty = "0.8"
+
+# JavaScript引擎
+# TODO: 在第9阶段集成 - 当前版本有macOS兼容性问题
+# 可以改用: boa = "0.20" 或其他替代方案
+# boa_engine = "0.18"
+# boa_interner = "0.18"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# 异步运行时
+tokio = { version = "1.40", features = ["full"] }
+async-trait = "0.1"
+
+# HTTP/API
+reqwest = { version = "0.12", features = ["json"] }
+async-openai = "0.24"
+
+# 日志
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "ansi"] }
+log = "0.4"
+env_logger = "0.11"
+
+# 错误处理
+anyhow = "1.0"
+thiserror = "1.0"
+
+# CLI参数
+clap = { version = "4.5", features = ["derive", "cargo"] }
+
+# 工具库
+uuid = { version = "1.10", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+parking_lot = "0.12"
+dashmap = "5.5"
+regex = "1.10"
+fuzzy-matcher = "0.3"
+smallvec = "1.13"
+dirs = "5.0"
+
+# 文本处理
+unicode-segmentation = "1.10"
+unicode-width = "0.1"
+
+# 系统库
+cfg-if = "1.0"
+
+# macOS特定依赖
+[target.'cfg(target_os = "macos")'.dependencies]
+cocoa = "0.25"
+objc = "0.2"
+objc-foundation = "0.1"
+core-foundation = "0.9"
+
+[dev-dependencies]
+tokio-test = "0.4"
+tempfile = "3.10"
+
+[[bin]]
+name = "cometty"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 1
