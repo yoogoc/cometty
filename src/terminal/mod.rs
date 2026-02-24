@@ -4,3 +4,5 @@ pub mod parser;
 pub mod buffer;
 pub mod cell;
 pub mod color;
+
+pub use pty::{PtyHandler, PtyManager};

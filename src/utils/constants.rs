@@ -1,4 +1,4 @@
-/// 应用常量定义
+//! 应用常量定义
 
 /// 默认配置文件名
 pub const CONFIG_FILE_NAME: &str = "config.js";
